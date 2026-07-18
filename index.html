@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>QR GEN PRO | Premium styled Custom QR Codes</title>
+    <meta name="description" content="Create premium customizable QR codes instantly. Glassmorphic design, custom styling, gradients, logo support, and 10 categories of pre-filled contents.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- QR Code Styling Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- Glowing Background blobs -->
+    <div class="bg-glow">
+        <div class="glow-orb glow-pink"></div>
+        <div class="glow-orb glow-cyan"></div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                QR<span class="logo-accent">.GEN</span><span class="logo-cursor"></span>
+            </div>
+            <div class="nav-actions">
+                <button type="button" id="nav-login-btn" class="nav-login-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Login</span>
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Light/Dark Theme">
+                    <!-- Sun/Moon SVG -->
+                    <svg class="theme-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="sun-icon-path" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Hero section -->
+        <section class="hero-section">
+            <span class="badge">// NEXT-GEN GENERATOR</span>
+            <h1>Craft Custom QR Codes</h1>
+            <p>Generate styled, functional QR codes with custom gradients, shapes, and logo stamps instantly.</p>
+        </section>
+
+        <!-- Main workspace grid -->
+        <div class="workspace-grid">
+            <!-- Left panel: Input and styling parameters -->
+            <div class="editor-panel">
+                <div class="glass-card panel-card cyber-card">
+                    <h2 class="panel-title">1. Select Content Type</h2>
+                    
+                    <!-- Horizontal scroll tabs / Grid -->
+                    <div class="type-tabs-grid" id="type-tabs">
+                        <button class="type-tab active" data-type="url">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>URL Link</span>
+                        </button>
+                        <button class="type-tab" data-type="text">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            <span>Text</span>
+                        </button>
+                        <button class="type-tab" data-type="wifi">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"/></svg>
+                            <span>WiFi</span>
+                        </button>
+                        <button class="type-tab" data-type="email">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>Email</span>
+                        </button>
+                        <button class="type-tab" data-type="phone">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.41 2 2 0 0 1 3.6 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>Phone</span>
+                        </button>
+                        <button class="type-tab" data-type="sms">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <span>SMS</span>
+                        </button>
+                        <button class="type-tab" data-type="whatsapp">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>WhatsApp</span>
+                        </button>
+                        <button class="type-tab" data-type="vcard">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>vCard Contact</span>
+                        </button>
+                        <button class="type-tab" data-type="geo">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Location</span>
+                        </button>
+                        <button class="type-tab" data-type="event">
+                            <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Event</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic inputs zone -->
+                    <div class="input-zone" id="dynamic-inputs">
+                        <!-- Default URL template -->
+                        <div class="input-group">
+                            <span class="input-label">URL / Link Address</span>
+                            <input type="url" id="qr-url" placeholder="https://example.com" class="glass-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customizations Card -->
+                <div class="glass-card panel-card cyber-card spacing-top">
+                    <button class="accordion-header" id="accordion-toggle">
+                        <span class="accordion-title">🎨 Customize QR Styling</span>
+                        <span class="accordion-arrow">›</span>
+                    </button>
+                    
+                    <div class="accordion-body" id="accordion-body">
+                        <div class="customize-grid">
+                            <!-- Colors settings -->
+                            <div class="cust-row">
+                                <div class="cust-col">
+                                    <span class="input-label">Primary Dot Color</span>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="color-dot-primary" value="#000000">
+                                        <span class="color-hex-label">#000000</span>
+                                    </div>
+                                </div>
+                                <div class="cust-col">
+                                    <span class="input-label">Secondary Dot Color</span>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="color-dot-secondary" value="#000000">
+                                        <span class="color-hex-label">#000000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cust-row">
+                                <div class="cust-col">
+                                    <span class="input-label">Background Color</span>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="color-bg" value="#ffffff">
+                                        <span class="color-hex-label">#ffffff</span>
+                                    </div>
+                                </div>
+                                <div class="cust-col">
+                                    <span class="input-label">Gradient Flow</span>
+                                    <select id="gradient-rotation" class="glass-select">
+                                        <option value="0">Horizontal (→)</option>
+                                        <option value="90">Vertical (↓)</option>
+                                        <option value="45">Diagonal (↘)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Shapes settings -->
+                            <div class="cust-row">
+                                <div class="cust-col">
+                                    <span class="input-label">Dot Pattern Style</span>
+                                    <select id="select-dot-style" class="glass-select">
+                                        <option value="square" selected>Square</option>
+                                        <option value="extra-rounded">Extra Rounded</option>
+                                        <option value="rounded">Rounded</option>
+                                        <option value="dots">Dots</option>
+                                        <option value="classy">Classy</option>
+                                        <option value="classy-rounded">Classy Rounded</option>
+                                    </select>
+                                </div>
+                                <div class="cust-col">
+                                    <span class="input-label">Corner Rings Shape</span>
+                                    <select id="select-corner-square" class="glass-select">
+                                        <option value="square" selected>Square</option>
+                                        <option value="extra-rounded">Extra Rounded</option>
+                                        <option value="dot">Rounded / Dot</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="cust-row">
+                                <div class="cust-col">
+                                    <span class="input-label">Corner Dots Shape</span>
+                                    <select id="select-corner-dot" class="glass-select">
+                                        <option value="square" selected>Square</option>
+                                        <option value="dot">Rounded / Dot</option>
+                                    </select>
+                                </div>
+                                <div class="cust-col">
+                                    <span class="input-label">Error Correction (EC)</span>
+                                    <select id="select-error-correction" class="glass-select">
+                                        <option value="Q">Quartile (25% recovery)</option>
+                                        <option value="H" selected>High (30% recovery - best for logos)</option>
+                                        <option value="M">Medium (15% recovery)</option>
+                                        <option value="L">Low (7% recovery)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Logo Settings -->
+                            <div class="logo-upload-section">
+                                <span class="input-label">Center Branding Logo (PNG/JPG)</span>
+                                <div class="logo-controls">
+                                    <label for="logo-file-input" class="upload-btn">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        Select Logo Image
+                                    </label>
+                                    <input type="file" id="logo-file-input" accept="image/png, image/jpeg, image/jpg">
+                                    <button type="button" id="logo-remove-btn" class="remove-btn hidden">✕ Remove</button>
+                                </div>
+                                <div id="logo-size-controls" class="logo-size-slider-wrapper hidden">
+                                    <span class="input-label logo-slider-label">Logo Margin Size: <strong id="logo-size-value">10px</strong></span>
+                                    <input type="range" id="logo-size-slider" min="0" max="25" value="10" class="glass-range">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Trigger Button -->
+                <button type="button" id="btn-generate-qr" class="primary-action-btn spacing-top">
+                    <span class="btn-ripple-effect"></span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Generate Premium QR</span>
+                </button>
+            </div>
+
+            <!-- Right panel: Preview & actions -->
+            <div class="preview-panel">
+                <div class="glass-card panel-card preview-card cyber-card">
+                    <h2 class="panel-title">2. Preview & Save</h2>
+                    
+                    <div class="qr-code-viewport">
+                        <div id="qr-output-container">
+                            <!-- Injected live QR canvas -->
+                            <div class="placeholder-viewport">
+                                <span>QR.GEN PRO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="action-buttons-grid">
+                        <button type="button" class="export-btn png" data-format="png">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>Save PNG</span>
+                        </button>
+                        <button type="button" class="export-btn svg" data-format="svg">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+                            <span>Save SVG</span>
+                        </button>
+                        <button type="button" id="btn-copy-qr" class="export-btn secondary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copy Image</span>
+                        </button>
+                        <button type="button" id="btn-share-qr" class="export-btn secondary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            <span>Share Link</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History Log Card -->
+                <div class="glass-card panel-card cyber-card spacing-top">
+                    <div class="history-header">
+                        <div class="history-title-wrapper">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-bright);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <h2 class="panel-title margin-none" style="margin-left: 6px;">Recent Generations</h2>
+                        </div>
+                        <button type="button" id="btn-clear-history" class="text-action-btn">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 2px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            Clear All
+                        </button>
+                    </div>
+                    
+                    <div class="history-banner" id="login-sync-banner">
+                        <span>💡 History saved locally. <a href="#" id="history-login-trigger" class="banner-link">Login</a> to sync across devices!</span>
+                    </div>
+                    
+                    <div id="history-container" class="history-list">
+                        <div class="empty-history">
+                            <svg class="empty-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <p>No history available.</p>
+                            <span>Generated items are saved locally in your browser.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 QR.GEN PRO &mdash; Created with Premium Glassmorphism Design.</p>
+        </div>
+    </footer>
+
+    <!-- Glassmorphic Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+            
+            <!-- Auth View -->
+            <div id="modal-auth-view">
+                <h3 class="modal-title">Sync History</h3>
+                <p class="modal-desc">Sign in to save your generated QR codes securely to the cloud and access them anywhere.</p>
+                
+                <form id="mock-login-form">
+                    <div class="input-group">
+                        <span class="input-label">Email Address</span>
+                        <input type="email" id="login-email" placeholder="name@domain.com" class="glass-input" required>
+                    </div>
+                    <div class="input-group" style="margin-top: 0.6rem;">
+                        <span class="input-label">Password</span>
+                        <input type="password" id="login-pass" placeholder="••••••••" class="glass-input" required>
+                    </div>
+                    
+                    <button type="submit" id="btn-modal-submit" class="primary-action-btn" style="margin-top: 1.25rem;">
+                        <span>Sign In & Sync</span>
+                    </button>
+                </form>
+                
+                <div class="modal-footer-text">
+                    <span id="auth-footer-prompt">Don't have an account?</span> <a href="#" id="auth-switch">Sign up</a>
+                </div>
+            </div>
+
+            <!-- Account Details View -->
+            <div id="modal-account-view" class="hidden">
+                <h3 class="modal-title">Account details</h3>
+                <p class="modal-desc">Manage your account sync status and backup storage preferences.</p>
+                
+                <div class="account-profile-card">
+                    <div class="profile-avatar">
+                        <span id="profile-avatar-char">B</span>
+                    </div>
+                    <div class="profile-info">
+                        <h4 id="profile-email" class="profile-email-text">user@email.com</h4>
+                        <span class="profile-status">🟢 Sync Connected</span>
+                    </div>
+                </div>
+                
+                <div class="account-stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-num" id="stat-count-backup">0</span>
+                        <span class="stat-label">Backup QR Codes</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">Cloud</span>
+                        <span class="stat-label">Backup Mode</span>
+                    </div>
+                </div>
+                
+                <button type="button" id="btn-logout" class="logout-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
